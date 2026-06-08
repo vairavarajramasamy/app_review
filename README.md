@@ -99,3 +99,46 @@ Optional flags:
 python run_ssa_rag.py --rebuild-cache
 python run_ssa_rag.py --rebuild-embeddings
 ```
+
+## Visual Question Answering (OpenAI Vision)
+
+This project also includes a program that answers image-based questions using a
+pretrained OpenAI vision model (no local training needed).
+
+- Script: `run_visual_qa.py`
+
+### Expected outcomes supported
+
+- Load an image and answer questions such as:
+	- How many bikes are visible?
+	- How many people are in the auditorium?
+	- Describe the environment.
+	- Is there visible smoke?
+
+### Run
+
+Default question set:
+
+```bash
+python run_visual_qa.py --image "path/to/your/image.jpg"
+```
+
+Custom question(s):
+
+```bash
+python run_visual_qa.py --image "path/to/your/image.jpg" --question "How many bikes are visible?"
+python run_visual_qa.py --image "path/to/your/image.jpg" --question "Describe the environment." --question "Is there visible smoke?"
+```
+
+Custom model:
+
+```bash
+python run_visual_qa.py --image "path/to/your/image.jpg" --model "gpt-4o-mini"
+```
+
+### Output format
+
+The script prints each question with:
+
+- Answer
+- Confidence (`high`, `medium`, or `low`)
