@@ -60,3 +60,42 @@ The markdown file gives a side-by-side accuracy comparison for all 4 model types
 - If `OPENAI_API_KEY` is missing, OpenAI rows are included with empty metric values.
 - Cross-encoder reranking uses `cross-encoder/ms-marco-MiniLM-L-6-v2` by default.
 - Open-source bi-encoder uses `sentence-transformers/all-MiniLM-L6-v2` by default.
+
+## SSA FAQ RAG (OpenAI)
+
+This repository now also includes a Retrieval-Augmented Generation (RAG) program
+that uses U.S. SSA FAQ pages as the knowledge source:
+
+- FAQ index: `https://www.ssa.gov/faqs/en/questions/`
+- Script: `run_ssa_rag.py`
+
+### What it does
+
+- Scrapes SSA FAQ question pages and caches them locally.
+- Builds OpenAI embeddings for each FAQ question/answer pair.
+- Retrieves the most relevant FAQ entries for a user query.
+- Generates an answer using OpenAI chat completion from retrieved context.
+- Displays:
+	- Answer text
+	- Source URLs where answers were picked
+	- Matching percentage for each source
+	- `No Content` when no match is above threshold
+
+### Run
+
+```bash
+python run_ssa_rag.py
+```
+
+Or single query mode:
+
+```bash
+python run_ssa_rag.py "What is full retirement age?"
+```
+
+Optional flags:
+
+```bash
+python run_ssa_rag.py --rebuild-cache
+python run_ssa_rag.py --rebuild-embeddings
+```

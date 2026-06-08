@@ -6,3 +6,7 @@ pandas>=2.2.0
 tqdm>=4.66.0
 openai>=1.35.0
 python-dotenv>=1.0.1
+
+# SSA FAQ RAG dependencies
+requests>=2.31.0
+beautifulsoup4>=4.12.0
